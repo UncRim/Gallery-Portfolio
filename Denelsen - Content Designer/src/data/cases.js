@@ -8,7 +8,89 @@ const old = (path, alt) => m('media/' + path, OLD + (path.startsWith('videos/') 
 
 export const CASES = [
   {
-    slug: 'tshaped-redesigned', id: 'DOC-001', title: 'From a strategy website to a conversion system',
+    slug: 'title-ii-readiness-index', id: 'DOC-001', title: 'Are public websites accessible? I tested 353 to find out.',
+    kind: 'Research', year: '2026', tags: ['Research', 'Accessibility'],
+    seoTitle: 'Are Public Websites Accessible? 353 Home Pages Tested | Denelsen Dandi',
+    seoDesc: 'I ran a free accessibility check on 353 public college and local government home pages: 233 failed. What the check sees, and how to read the numbers. Preprint.',
+    keywords: 'ADA Title II, web accessibility, WCAG 2.1 AA, axe-core, accessibility research, public sector websites, DOJ web accessibility rule, open data',
+    summary: 'Public colleges and local governments are about to be held to a federal web accessibility rule. I drew a random sample of 400 sites and ran a free automated check on every home page. Here is what came back, in plain words, and how far to trust it.',
+    role: 'Independent researcher', tools: ['axe-core 4.14.0', 'Playwright', 'TypeScript', 'Python'],
+    problem: [
+      'A federal rule under ADA Title II sets web accessibility deadlines for public colleges and local governments: April 26, 2027 and April 26, 2028. I could not find an open, repeatable measure of how far those institutions are from it.',
+      'Without a baseline, no one can say whether the sector is a few fixes away or years away, and no one can tell later whether it is getting better.',
+    ],
+    results: [['55%', ''], ['70%', ''], ['67%', ''], ['73%', '']],
+    report: {
+      badge: 'Preprint, not peer reviewed',
+      hook: '233 of 353 public college and local government home pages failed an automated accessibility check.',
+      reportTitle: 'Most U.S. Public College and Local Government Home Pages Fail an Automated Accessibility Check: Title II Readiness Index, Cycle 1 (TRI-2026-01)',
+      version: 'Version 1.0, December 12, 2026',
+      start: {
+        h: 'New to this? Start here',
+        items: [
+          ['What is Title II?', 'A part of the Americans with Disabilities Act that covers state and local governments, public colleges included. A 2024 federal rule says their websites must meet WCAG 2.1 Level AA, a widely used set of accessibility standards.'],
+          ['What is an automated check?', 'A free, open-source tool called axe-core loads a page and tests it against a list of rules: is the text easy enough to read against its background, do images have text descriptions, do links have names. When it reports a failure, it is confident the page breaks a rule.'],
+          ['Who does it affect?', 'More than 1 in 4 U.S. adults has a disability, according to the CDC. Many use screen readers, magnification, captions or voice control, and a barrier on a government site can mean a form they cannot file or a deadline they cannot read.'],
+        ],
+        src: ['CDC: Disability and Health overview', 'https://www.cdc.gov/disability-and-health/about/index.html'],
+      },
+      rulesSection: {
+        h: 'What failing looks like',
+        intro: 'These are the five rules pages broke most often, in plain words. The bar shows how many of the 353 tested pages broke each one.',
+        rules: {
+          'color-contrast': ['Faint text', 'Text sits too close in color to its background, which is hard to read in sunlight, on a cheap screen or with low vision.'],
+          'link-name': ['Links with no name', 'A link or icon has no text a screen reader can read, so it announces “link” and nothing more.'],
+          'label-content-name-mismatch': ['Names that do not match the words on screen', 'A button says one thing and is named another. Someone using voice control says what they see, and nothing happens.'],
+          'frame-title': ['Embedded content with no title', 'A map, video or form is placed in the page without a title, so a screen reader user cannot tell what it is before entering it.'],
+          'image-alt': ['Images with no description', 'A picture has no text alternative, so someone who cannot see it misses what it shows.'],
+        },
+        demo: {
+          lead: 'Try it. Drag to fade the text. The check fails it once the contrast drops below 4.5 to 1, the minimum for normal-size text in WCAG 2.1 AA.',
+          sample: 'Library hours and permit forms',
+        },
+      },
+      findings: 'A failing page broke a median of 2 rules, and 81 broke three or more. Color contrast was the most common failure, on 103 of the 233 failing pages.',
+      read: {
+        h: 'How to read this',
+        p: [
+          'The sample is 400 public sites drawn at random, 100 from each of four groups. I tested one home page per site, once, on November 16 and 17, 2026. Sites that could not be tested (47 of 400) are reported separately and are not counted as passes or failures.',
+          'Treat 66% as a floor, not a verdict. An automated check catches only part of the barriers people meet, so the share of pages with real barriers is probably higher than the share that failed it. A passing page is not shown to be accessible.',
+          'No institution is named, and no row in the public data can be matched to a site.',
+        ],
+      },
+      chart: {
+        h: 'The numbers by group',
+        summary: 'Between 55% and 73% of tested home pages failed at least one automated rule, depending on the group. Four-year colleges were lowest and counties highest. A chi-square test across the four groups gives p = 0.055, so I would not rank them.',
+      },
+      downloads: [
+        { t: 'The report (PDF, 478 kB)', d: 'Preprint, not peer reviewed. CC BY 4.0. On Zenodo.', href: 'https://doi.org/10.5281/zenodo.25128729', label: 'doi:10.5281/zenodo.25128729', primary: true },
+        { t: 'Data, scanner and recompute script', d: 'De-identified. Re-creates every figure in the report with the Python standard library.', href: 'https://doi.org/10.5281/zenodo.25128354', label: 'doi:10.5281/zenodo.25128354' },
+        { t: 'GitHub project', d: 'Scanner, sampling code and the public cycle 1 data. Code is MIT licensed.', href: 'https://github.com/UncRim/title-ii-readiness-index', label: 'github.com/UncRim/title-ii-readiness-index' },
+        { t: 'ResearchGate', d: 'Author profile.', href: 'https://www.researchgate.net/profile/Denelsen-Dandi', label: 'researchgate.net/profile/Denelsen-Dandi' },
+      ],
+      cite: 'Dandi, D. T. (2026). Most U.S. Public College and Local Government Home Pages Fail an Automated Accessibility Check: Title II Readiness Index, Cycle 1 (TRI-2026-01). Version 1.0. Zenodo. https://doi.org/10.5281/zenodo.25128729',
+      a11y: {
+        date: '2026-12-13', dateLong: 'December 13, 2026', axe: '4.14.0',
+        text: 'This page passed axe-core {axe} with no violations on {date}, in light and dark themes at desktop and phone widths, as it loads. The contrast demo is built to fail when you drag it to light grays. An automated pass is not a compliance claim, because the same tool finds only part of the barriers. I also checked the squares chart, its highlight buttons and the table with a scripted keyboard test. If you meet a barrier here, tell me.',
+      },
+    },
+    sections: [
+      { h: 'What I did', steps: [
+        ['Drew a random sample', '400 sites: 100 each from public four-year colleges, public two-year colleges, cities and towns, and counties. Sites came from two public federal lists (the college directory and the .gov domain list), and a fixed random seed means anyone can redraw the same sample.'],
+        ['Tested one home page per site', 'axe-core 4.14.0, WCAG 2.0 and 2.1 Level A and AA rules, on November 16 and 17, 2026. The scanner reads robots.txt, pauses five seconds between sites and identifies itself.'],
+        ['Counted failures plainly', 'A page failed if axe-core reported at least one violation. Items it could only flag for human review were not counted as failures. Sites I could not test were reported separately.'],
+        ['Published in aggregate', 'Results are shown by group, with no institution named. The public data has site names, addresses and error text removed, and rows cannot be matched back to a site.'],
+      ] },
+      { h: 'What I would push further', defs: [
+        ['A manual-review step', 'Automation cannot see keyboard order, caption quality or whether alt text is useful. 339 of the 353 tested pages also had items axe-core flagged for a person to check. A reviewed subsample would show how much the 66% understates.'],
+        ['Repeat scans', 'One run is a snapshot of one day. The index is built to be repeated with the same seed and the same tool versions, so a second cycle can show whether anything moves before the deadlines.'],
+        ['An AI remediation benchmark', 'A way to test how well AI tools fix the failures the index finds most often. The harness is in the repo and has not been run yet.'],
+      ] },
+    ],
+    links: [['Read the report', 'https://doi.org/10.5281/zenodo.25128729']],
+  },
+  {
+    slug: 'tshaped-redesigned', id: 'DOC-002', title: 'From a strategy website to a conversion system',
     kind: 'Web redesign', year: '2025', tags: ['Web redesign', 'IA and content'],
     seoTitle: 'HubSpot Website Redesign Case Study | Denelsen Dandi', seoDesc: 'A content-led HubSpot CMS rebuild that cut bounce rate 19 points and lifted primary CTA clicks 22%. Website redesign, information architecture and conversion copy.', keywords: 'website redesign case study, HubSpot CMS redesign, conversion copywriting, information architecture, UX writing portfolio',
     summary: 'A HubSpot CMS rebuild of the T Shaped website: outcome-first story, early proof and one clear next step, so leaders book a Fit Call instead of bouncing.',
@@ -60,7 +142,7 @@ export const CASES = [
     quote: '“His kind and humble nature is commendable. If he can confidently share his talents and expertise. He has much to offer, and his skills, knowledge, attitude, and insights will make a significant impact in any setting.”',
   },
   {
-    slug: 'katz-master-in-ai-program-page', id: 'DOC-002', title: 'Master in AI (Katz School) Page Redesign',
+    slug: 'katz-master-in-ai-program-page', id: 'DOC-003', title: 'Master in AI (Katz School) Page Redesign',
     kind: 'Web design', year: '2025', tags: ['Web redesign', 'IA and content'],
     seoTitle: 'Higher-Ed Program Page Redesign | Denelsen Dandi', seoDesc: "A decision-first redesign of the Katz School Master's in AI program page on Drupal: outcomes, proof, then action. UX writing and information architecture case study.", keywords: 'higher education web design, program page redesign, Drupal content design, UX writing, information architecture',
     summary: 'A decision-first redesign of the Katz School Master’s in AI program page on Drupal: outcomes, proof, then action.',
@@ -105,7 +187,7 @@ export const CASES = [
     quote: '“I admire your strength and hard work to push through projects. You have never allowed a project to fail no matter the circumstances.”',
   },
   {
-    slug: 'higher-ed-concept', id: 'DOC-003', title: 'The Chapman Alumni Innovation Vault',
+    slug: 'higher-ed-concept', id: 'DOC-004', title: 'The Chapman Alumni Innovation Vault',
     kind: 'Concept', year: '2025', tags: ['Concept', 'Spatial UX'],
     seoTitle: 'Spatial Web Concept for Alumni Engagement | Denelsen Dandi', seoDesc: 'A 3D, authenticated innovation vault concept that turns passive alumni readers into insiders. Spatial UX and WebGL prototype case study.', keywords: 'spatial web design, alumni engagement concept, WebGL prototype, UX concept case study, product design portfolio',
     summary: 'A spatial-web concept that locks high-value university data inside an authenticated 3D vault, turning passive alumni readers into insiders.',
@@ -148,7 +230,7 @@ export const CASES = [
     tagline: 'Redefining Higher Education Stakeholder Engagement through Spatial Web Design and Active Analytics.',
   },
   {
-    slug: 'ticketmaster-spatial-seat-selection', id: 'DOC-004', title: 'Ticketmaster Spatial Seat Selection Concept',
+    slug: 'ticketmaster-spatial-seat-selection', id: 'DOC-005', title: 'Ticketmaster Spatial Seat Selection Concept',
     kind: 'Concept', year: '2025', tags: ['Concept', 'Spatial UX'],
     seoTitle: 'Ticketmaster Seat Selector UX Concept | Denelsen Dandi', seoDesc: 'A 3D seat-selection concept that shows the exact view, price and checkout in one path so fans stop buying blind. Spatial UX redesign case study.', keywords: 'Ticketmaster redesign, seat selection UX, spatial UX, e-commerce UX case study, product design portfolio',
     summary: 'A 3D spatial seat-selection concept that shows the exact view, price and checkout in one path, so fans stop buying blind.',
@@ -188,7 +270,7 @@ export const CASES = [
     tagline: 'I redesigned the Ticketmaster seating experience so fans can answer the only question that matters when spending hundreds of dollars: What will my view actually look like?',
   },
   {
-    slug: 'safescroll', id: 'DOC-005', title: 'Safescroll for doomscrolling',
+    slug: 'safescroll', id: 'DOC-006', title: 'Safescroll for doomscrolling',
     kind: 'Concept', year: '2025', tags: ['Concept', 'Spatial UX'],
     seoTitle: 'Doomscrolling App UX Case Study | Denelsen Dandi', seoDesc: 'Safe Scroll: a mobile concept that interrupts doomscrolling with intentional friction and a dignified exit ramp. Product design and UX writing case study.', keywords: 'doomscrolling app, digital wellbeing UX, mobile app concept, UX writing, product design case study',
     summary: 'A mobile concept that interrupts doomscrolling without lecturing: intentional friction, a dignified exit ramp, and attention given back to the user.',

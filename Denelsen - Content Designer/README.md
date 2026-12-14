@@ -43,7 +43,7 @@ public/favicon.png, logo.png, logo-portrait.webp  favicon and the two faces of t
 - **MCSP card:** the `#now` article in `index.html`. The dashed "Add time-to-onboard result" chip is a placeholder: replace it with a real number once you have one.
 - **Contact email:** the form posts to FormSubmit and forwards to `data-to` on `<form id="issue">` in `index.html` (the same address is shown in the Email card and in the copy button in `src/page.js`). First submission after deploy sends an activation email to that inbox: click the link once and delivery starts.
 - **Career timeline:** the changelog block in `index.html`.
-- **Colours and fonts:** CSS variables at the top of `src/style.css`. Fonts are self-hosted through [fontsource](https://fontsource.org) (imported at the top of `src/main.ts`), so there is no third-party font request: Open Sans for body text, Fraunces for headings and IBM Plex Mono for labels. To try another heading face, install its fontsource package, import it in `src/main.ts` and change `--display` at the top of `src/style.css`. Heading flair lives in `src/style.css`: Fraunces' `SOFT` and `WONK` axes on the h1 and brand mark, and the hand-inked squiggle under each h2 (`h2::after`).
+- **Colours and fonts:** CSS variables at the top of `src/style.css`. Fonts are self-hosted through [fontsource](https://fontsource.org) (imported at the top of `src/main.ts`), so there is no third-party font request: Space Grotesk for body text, Bricolage Grotesque for headings and IBM Plex Mono for labels. To try another heading face, install its fontsource package, import it in `src/main.ts` and change `--display` at the top of `src/style.css`. The hand-inked squiggle under each h2 lives in `src/style.css` (`h2::after`).
 
 ## Useful URL flags
 
@@ -107,3 +107,14 @@ The Results cards on the Katz School and T-Shaped case studies carry looping lin
 They live in `src/anim/<katz|tshaped>/` (themed, so they follow light/dark through CSS variables) and are inlined by `scripts/gen-pages.mjs`
 (see the `ANIM` map at the top). To add them to another case, drop four SVGs in `src/anim/<group>/` and add the slug to `ANIM`.
 They pause when off-screen (`src/case.ts`) and show a still, finished frame under `prefers-reduced-motion`.
+
+## Research page: Title II Readiness Index
+
+`projects/title-ii-readiness-index/` is generated like the other case studies, from the `DOC-001` entry in `src/data/cases.js`, with a few extra blocks (headline, tiles, "How to read this", chart, table, downloads, accessibility note) that are driven by its `report` field.
+
+- **One source for every number.** The tiles, the chart, the table and the 95% ranges all read `src/data/tri-cycle1.json`. Rebuild it from the public data file with `npm run tri -- path/to/readiness-results-public.json` (file lives in `data/cycle-1/` of github.com/UncRim/title-ii-readiness-index). The script stops if a figure no longer matches the report (55, 70, 67, 73 and 233 of 353), so a new cycle needs the expected values updated on purpose.
+- **For newcomers.** A "New to this? Start here" strip, plain-words phrases on the tiles ("just over half", "almost 3 in 4"), a "What failing looks like" section built from the five most common rules in the data, and a contrast slider (`mountContrastDemo` in `src/tri-chart.ts`) that is meant to fail when dragged to light grays. Plain-language rule descriptions live in `report.rulesSection` in `cases.js`.
+- **Chart 3.1.** Four cards, one per group, each a grid of 100 squares (failed, passed, could not be tested) rendered at build time from `src/data/tri-cycle1.json`, so the numbers show without JavaScript. `src/tri-chart.ts` adds the Highlight buttons, a one-time sweep and count-up,.
+- **Accessibility line.** The sentence "passed axe-core 4.14.0 with no violations on <date>" is in `report.a11y` in `cases.js`. Only keep it true: run `npm run build && npm run preview`, then `npm run a11y` (needs `npm i -D playwright axe-core`), and update the date and version whenever the page changes.
+- **Page-view tracking.** Off by default. To count visits to this page only, put your Plausible domain in `site.config.json` under `analytics.plausibleDomain`. The script is added to this page and no other.
+- **Rules kept on this page.** Labelled as a preprint, author shown as "Independent researcher", no institution or contact named, and the footer credit says "Plex Mono" instead of the full font name so the word IBM does not appear.

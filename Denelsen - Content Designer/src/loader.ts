@@ -33,7 +33,7 @@ if (boot && host) {
   T0(back, 485, 200, 'type · layout · people', 6.4, { 'text-anchor': 'middle', opacity: 0.7 });
   T0(back, 16, 226, '> ping docs', 8, { opacity: 0.8 });
   const cursor = el('rect', { x: 16 + 11 * 4.9, y: 219.5, width: 4.4, height: 8, fill: INKC }, back);
-  T0(back, 424, 238, 'Aa', 26, { 'font-family': "'Fraunces Variable', Georgia, serif", 'font-weight': 600 });
+  T0(back, 424, 238, 'Aa', 26, { 'font-family': "'Bricolage Grotesque Variable', 'Bricolage Grotesque', sans-serif", 'font-weight': 600 });
   [GREEN, '#9a5a1e', INKC].forEach((c, i) => { const n = shape(back, SP * 0.8); n.classList.remove('pp'); n.setAttribute('fill', c); n.setAttribute('d', rr(472 + i * 15, 216, 11, 11)); });
 
   // ---- infrastructure: a server rack and a cloud

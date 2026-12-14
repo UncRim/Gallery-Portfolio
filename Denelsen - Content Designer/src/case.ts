@@ -1,13 +1,16 @@
 // Behaviour shared by every case study page: fonts, theme cord, flipping logo, progress bar,
 // on-this-page highlighting, reading time and a simple image viewer.
-import '@fontsource-variable/open-sans/index.css';
-import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/space-grotesk/index.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './rope.ts';
 import './logo.ts';
 import { mountVignettes } from './vignettes.ts';
+import { mountTriChart, mountContrastDemo } from './tri-chart.ts';
 mountVignettes();
+mountTriChart();
+mountContrastDemo();
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string) => Array.from(document.querySelectorAll<T>(s));

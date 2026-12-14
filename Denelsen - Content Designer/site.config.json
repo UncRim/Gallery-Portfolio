@@ -7,5 +7,8 @@
     "https://medium.com/@de_nelsen.zw",
     "https://www.instagram.com/de_nelsen_zw/",
     "https://x.com/de_Nelsen_zw"
-  ]
+  ],
+  "analytics": {
+    "plausibleDomain": ""
+  }
 }

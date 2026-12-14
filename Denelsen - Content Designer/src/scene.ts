@@ -389,7 +389,7 @@ let spawnT = rnd(6, 10);
 // ---------------------------------------------------------------- smoke, fireflies, ui
 const smoke = Array.from({ length: 6 }, (_, i) => ({ n: pen(partG, SP * 0.6), life: i / 6 }));
 const flies = Array.from({ length: 10 }, (_, i) => ({ c: el('circle', { r: 5, fill: 'url(#dq-glow)', opacity: 0 }, glowG), x: sr(640, 940), y: sr(290, 380), k: sr(0.4, 1), ph: sr(0, 6) + i }));
-const clock = el('text', { x: 20, y: 30, 'font-size': 10, 'letter-spacing': 1.3, 'font-family': "'IBM Plex Mono', ui-monospace, monospace", fill: 'currentColor', opacity: 0.85 }, uiG);
+const clock = el('text', { x: 20, y: 30, 'font-size': 10, 'letter-spacing': 1.3, 'font-family': "'IBM Plex Mono', ui-monospace, monospace", fill: 'currentColor', opacity: 0.75 }, uiG);
 const hint = el('text', { x: W / 2, y: 403, 'text-anchor': 'middle', 'font-size': 8.5, 'letter-spacing': 1.1, 'font-family': "'IBM Plex Mono', ui-monospace, monospace", fill: 'currentColor', opacity: 0.85 }, uiG);
 hint.textContent = 'DRAG TO CHANGE THE HOUR · CLICK A BUILDING, A WALKER, THE CAT, THE BIRDS OR A CLOUD';
 const tourTxt = el('text', { x: W - 18, y: 30, 'text-anchor': 'end', 'font-size': 10, 'letter-spacing': 1.3, 'font-weight': 500, 'font-family': "'IBM Plex Mono', ui-monospace, monospace", fill: YOU, opacity: 0 }, uiG);
@@ -521,11 +521,7 @@ run((t, dt) => {
   winInk.forEach((n) => n.setAttribute('stroke', inkNow)); writerUpdate(t, litAvg);
   Object.values(blds).forEach((b) => {
     b.flash = Math.max(0, b.flash - dt * 0.9); const target = clamp(b.flash + (b.hover ? 0.7 : 0), 0, 1); b.amt = lerp(b.amt, target, 0.18);
-    // Keep label ink solid (WAVE checks text against the scene paper, not the band).
-    // Day highlight stays a soft green so dark ink remains AA; night uses the accent on dark paper.
-    const band = P.inkT ? ACC : toRGB('#9fc4b0');
-    b.sign.setAttribute('fill', rgb(mix(P.paper, band, b.amt * 0.95)));
-    b.signTxt.setAttribute('fill', rgb(P.ink));
+    b.sign.setAttribute('fill', rgb(mix(P.paper, ACC, b.amt * 0.95))); b.signTxt.setAttribute('fill', rgb(mix(P.ink, P.paper, b.amt)));
   });
   // lamp
   const lampLit = smooth(0.34, 0.5, P.lamp + wet * 0.22);

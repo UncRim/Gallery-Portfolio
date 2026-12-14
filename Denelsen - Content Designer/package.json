@@ -10,15 +10,17 @@
     "dev": "node scripts/gen-pages.mjs && vite",
     "build": "node scripts/gen-pages.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "a11y": "node scripts/axe-scan.mjs",
+    "tri": "node scripts/tri-aggregate.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
     "vite": "^7.1.9"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/open-sans": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.0"
   }
 }

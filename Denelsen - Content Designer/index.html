@@ -48,7 +48,7 @@
 
 <header class="top">
   <div class="shell">
-    <a class="brand" href="#top" aria-label="Denelsen Dandi, home">
+    <a class="brand" href="#top" aria-label="denelsen/docs, home">
       <span class="logo-flip" aria-hidden="true"><span class="logo-flip-inner"><span class="logo-flip-face front"><img class="logo-mark" src="/logo.png" alt="" width="32" height="32" draggable="false"></span><span class="logo-flip-face back"><img class="logo-mark" src="/logo-portrait.webp" alt="" width="32" height="32" draggable="false"></span></span></span>
       <span>denelsen<small>/docs</small></span>
     </a>
@@ -57,7 +57,7 @@
     </nav>
     <span class="grow"></span>
     <span class="avail"><i></i><span class="t">Open to freelance</span></span>
-    <button class="btn" id="openPal" type="button" aria-haspopup="dialog" aria-label="Search"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.8 12.8 17 17"/></svg><span class="lbl">Search</span> <kbd>⌘K</kbd></button>
+    <button class="btn" id="openPal" type="button" aria-haspopup="dialog" aria-label="Search ⌘K"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.8 12.8 17 17"/></svg><span class="lbl">Search</span> <kbd>⌘K</kbd></button>
     <button class="rope" id="theme" type="button" aria-label="Switch between light and dark. Pull the cord, or press Enter." title="Pull to switch light and dark"><span id="ropeSvg"></span></button>
   </div>
 </header>
@@ -163,7 +163,7 @@
     <section class="doc" id="library">
       <p class="eyebrow">02 / Library</p>
       <h2>Case study library</h2>
-      <p class="intro">What I'm writing now at IBM, then five projects where I owned the words, the structure and the outcome. Each is filed like a document: the problem, what I did, what changed.</p>
+      <p class="intro">What I'm writing now at IBM, then six projects: five where I owned the words, the structure and the outcome, and one independent research study. Each is filed like a document: the problem, what I did, what changed.</p>
       <article class="card feature" id="now">
         <div>
           <span class="where">NOW · IBM · MCSP</span>
@@ -286,16 +286,15 @@
 </div>
 
 <footer><div class="shell">
-  <span class="f-note">Set in Fraunces, Open Sans and IBM Plex Mono. Drawn with one pen.</span>
+  <span class="f-note">Set in Bricolage Grotesque, Space Grotesk and IBM Plex Mono. Drawn with one pen.</span>
   <span class="f-copy">© 2026 Denelsen Dandi · Austin, TX</span>
 </div></footer>
 
-<div class="pal" id="pal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="palTitle">
+<div class="pal" id="pal" data-open="false" role="dialog" aria-modal="true" aria-label="Search the docs">
   <div>
-    <h2 class="sr" id="palTitle">Search the docs</h2>
     <label class="sr" for="palq">Search sections, case studies, and actions</label>
     <input id="palq" type="search" placeholder="Search sections, case studies, actions…" autocomplete="off">
-    <ul id="pall" role="listbox" aria-label="Search results"></ul>
+    <ul id="pall"></ul>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>

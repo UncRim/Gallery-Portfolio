@@ -1,0 +1,103 @@
+{
+  "source": "Title II Readiness Index, Cycle 1 (TRI-2026-01), public data DOI 10.5281/zenodo.25128354",
+  "scan": {
+    "dates": [
+      "2026-11-16",
+      "2026-11-17"
+    ],
+    "axe": "4.14.0",
+    "seed": 2026,
+    "perGroup": 100
+  },
+  "totals": {
+    "sampled": 400,
+    "tested": 353,
+    "untested": 47,
+    "failing": 233,
+    "share": 66
+  },
+  "medianRulesPerFailingPage": 2,
+  "failingWithThreeOrMoreRules": 81,
+  "failingWithSeriousOrCritical": 231,
+  "pagesWithReviewItems": 339,
+  "topRules": [
+    {
+      "id": "color-contrast",
+      "pages": 103
+    },
+    {
+      "id": "link-name",
+      "pages": 85
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "pages": 50
+    },
+    {
+      "id": "frame-title",
+      "pages": 36
+    },
+    {
+      "id": "image-alt",
+      "pages": 32
+    }
+  ],
+  "groups": [
+    {
+      "key": "public_4yr",
+      "label": "Public four-year colleges",
+      "short": "Four-year colleges",
+      "sampled": 100,
+      "tested": 96,
+      "untested": 4,
+      "failing": 53,
+      "share": 55,
+      "lo": 45,
+      "hi": 65,
+      "floor": 53,
+      "ceiling": 57
+    },
+    {
+      "key": "public_2yr",
+      "label": "Public two-year colleges",
+      "short": "Two-year colleges",
+      "sampled": 100,
+      "tested": 98,
+      "untested": 2,
+      "failing": 69,
+      "share": 70,
+      "lo": 61,
+      "hi": 79,
+      "floor": 69,
+      "ceiling": 71
+    },
+    {
+      "key": "city_town",
+      "label": "Cities and towns",
+      "short": "Cities and towns",
+      "sampled": 100,
+      "tested": 81,
+      "untested": 19,
+      "failing": 54,
+      "share": 67,
+      "lo": 56,
+      "hi": 76,
+      "floor": 54,
+      "ceiling": 73
+    },
+    {
+      "key": "county",
+      "label": "Counties",
+      "short": "Counties",
+      "sampled": 100,
+      "tested": 78,
+      "untested": 22,
+      "failing": 57,
+      "share": 73,
+      "lo": 62,
+      "hi": 82,
+      "floor": 57,
+      "ceiling": 79
+    }
+  ]
+}

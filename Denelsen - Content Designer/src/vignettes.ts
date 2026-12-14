@@ -50,6 +50,14 @@ const ART: Record<string, string> = {
     S('M22 22V48') + P('M19 45L22 49L25 45', 4) +
     F('rect', { x: 84, y: 28, width: 22, height: 44 }) + R(84, 28, 22, 44, 2, 4) + P('M80 72H112', 5) + F('circle', { cx: 100, cy: 51, r: 1.7 }, 'a') +
     HV(4, 0, P('M72 50Q79 42 88 50', 6, 'ac') + P('M84 46L88.5 50L83.5 53', 6, 'ac')),
+  // an accessibility measure: a report card of four bars with a range line under each, and a magnifier that checks them
+  'title-ii-readiness-index':
+    F('rect', { x: 14, y: 8, width: 82, height: 72, rx: 5 }) + R(14, 8, 82, 72, 5, 0) + P('M14 20H96', 1) + C(21, 14, 1.2, 1) + C(27, 14, 1.2, 1) +
+    S('M26 25V72', 'ds m') + S('M62 25V72', 'ds m') +
+    F('rect', { x: 26, y: 27, width: 36, height: 7, rx: 3 }, 'a') + P('M30 40H58', 3, 'ac') +
+    F('rect', { x: 26, y: 44, width: 44, height: 7, rx: 3 }, 'a') + P('M34 57H66', 4, 'ac') +
+    R(26, 62, 40, 7, 3, 5) + P('M30 74H62', 5, 'm') +
+    HV(-5, -4, F('circle', { cx: 92, cy: 62, r: 10 }) + C(92, 62, 10, 6) + P('M99.5 69.5L108 78', 6) + P('M86 62H98', 7, 'ac')),
 };
 
 function inkFilter() {
