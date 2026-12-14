@@ -12,7 +12,7 @@ const TRI = JSON.parse(readFileSync(join(root, 'src/data/tri-cycle1.json'), 'utf
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Looping line-art animations for the Results cards: src/anim/<group>/<group>-result-<n>-*.svg, inlined so they follow the light/dark theme.
-const ANIM = { 'katz-master-in-ai-program-page': 'katz', 'tshaped-redesigned': 'tshaped' };
+const ANIM = { 'katz-master-in-ai-program-page': 'katz', 'tshaped-redesigned': 'tshaped', 'higher-ed-concept': 'chapman' };
 const resultArt = (slug) => {
   const group = ANIM[slug], dir = join(root, 'src/anim', group || '');
   if (!group || !existsSync(dir)) return [];

@@ -46,257 +46,173 @@
   $('#sideLib').innerHTML = '<a href="#now"><span>NOW</span>MCSP onboarding</a>' + DOCS.map(function (d) { return '<a href="#' + d.id.toLowerCase() + '" data-doc="' + d.id + '"><span>' + d.id.slice(4) + '</span>' + d.title + '</a>'; }).join('');
   $('#sideLib').addEventListener('click', function (e) { var a = e.target.closest('[data-doc]'); if (!a) return; e.preventDefault(); openDoc(a.dataset.doc); });
 
-  /* ---------- Out loud: cut the message, then say it before the reader's patience runs out ---------- */
-  // Each message is a list of phrases: [text, kind, label, shorter wording?]
-  //   kind 'fluff' = safe to cut, 'need' = the reader needs it (cut or shorten it, but keep the meaning), 'next' = the step they must reach.
-  // A phrase with a shorter wording can be tapped once to swap, again to cut. Words after the last 'next' phrase do not use up patience.
-  var WPS = 2.6; // words a reader gets through per second when saying it out loud
+  /* ---------- Out loud: tap out what the reader does not need, then send it before they give up ---------- */
+  // Each message is a list of phrases: [text, kind]
+  //   'fluff' = safe to cut, 'need' = the reader needs it to follow, 'next' = the step they have to reach.
+  // Words after the last 'next' phrase cost the reader no patience.
+  var WPS = 2.6;   // words a reader gets through per second
+  var SPEED = 2.2; // the read-through plays this much faster than real time
   var SCN = [
-    { name: 'Listing needs a fix', secs: 8, model: 'Your listing needs one fix. Add a support contact, then submit it again.', ph: [
-      ['Hello, and thank you so much for submitting your listing!', 'fluff', 'Greeting'],
-      ['Unfortunately,', 'fluff', 'Softener'],
-      ['after a thorough review of all of the information that was provided,', 'fluff', 'Throat-clearing'],
-      ['we were unable to approve it', 'need', 'What happened'],
-      ['at this time.', 'fluff', 'Filler'],
-      ['In order to move forward,', 'fluff', 'Wordy lead-in'],
-      ['you will need to', 'fluff', 'Wordy lead-in'],
+    { secs: 8, ph: [
+      ['Hello, and thank you so much for submitting your listing!', 'fluff'],
+      ['Unfortunately,', 'fluff'],
+      ['after a thorough review of all of the information that was provided,', 'fluff'],
+      ['we were unable to approve it', 'need'],
+      ['at this time.', 'fluff'],
+      ['In order to move forward, you will need to', 'fluff'],
       ['add a support contact', 'next'],
       ['and then submit the listing again.', 'next'],
-      ['Thank you for your patience.', 'fluff', 'Sign-off']] },
-    { name: 'Backup failed', secs: 9, model: 'Today’s backup failed, so nothing new is saved. Check your storage connection, then run the backup again.', ph: [
-      ['We regret to inform you that', 'fluff', 'Throat-clearing'],
-      ['today’s backup', 'need', 'What failed'],
-      ['was not able to be completed successfully,', 'need', 'What happened', 'failed,'],
-      ['due to a problem with the connection to your storage.', 'need', 'Why', 'because of a storage problem.'],
-      ['Please be advised that', 'fluff', 'Throat-clearing'],
-      ['none of today’s changes have been saved.', 'need', 'What it costs them', 'nothing new is saved.'],
-      ['As soon as possible, you should', 'fluff', 'Wordy lead-in'],
-      ['check the storage connection and try the backup again.', 'next', '', 'check your storage, then retry.'],
-      ['We apologize for any inconvenience.', 'fluff', 'Apology']] },
-    { name: 'Session expired', secs: 8, model: 'You were signed out after a while. Your draft is saved. Sign in to keep writing.', ph: [
-      ['For your security, and as a result of a period of inactivity,', 'need', 'Why', 'After a while,'],
-      ['you have been signed out of your account.', 'need', 'What happened', 'you were signed out.'],
-      ['We would like to let you know that', 'fluff', 'Throat-clearing'],
-      ['your draft has been saved.', 'need', 'Reassurance', 'your draft is saved.'],
-      ['In order to continue working on it, please make sure that you', 'fluff', 'Wordy lead-in'],
+      ['Thank you for your patience.', 'fluff']] },
+    { secs: 9, ph: [
+      ['We regret to inform you that', 'fluff'],
+      ['today’s backup failed', 'need'],
+      ['because the storage connection dropped.', 'need'],
+      ['Please be advised that', 'fluff'],
+      ['nothing new is saved.', 'need'],
+      ['As soon as possible, you should', 'fluff'],
+      ['check your storage, then run it again.', 'next'],
+      ['We apologize for any inconvenience.', 'fluff']] },
+    { secs: 7, ph: [
+      ['We wanted to let you know that', 'fluff'],
+      ['you were signed out.', 'need'],
+      ['As a result of a period of inactivity, and for your security,', 'fluff'],
+      ['your draft is saved.', 'need'],
+      ['In order to continue working on it, please make sure that you', 'fluff'],
       ['sign in again.', 'next'],
-      ['Thank you for your understanding.', 'fluff', 'Sign-off']] },
-    { name: 'Permission denied', secs: 8, model: 'You don’t have access to this report yet. Ask a workspace admin for access.', ph: [
-      ['We’re sorry, but it appears that', 'fluff', 'Apology'],
-      ['you do not currently have access to the Finance workspace report that you have attempted to open.', 'need', 'What happened', 'you don’t have access to this report yet.'],
-      ['Access to this area is restricted to approved members only.', 'fluff', 'Says it twice'],
-      ['To get in, you will need to', 'fluff', 'Wordy lead-in'],
-      ['ask a workspace admin for access', 'next'],
-      ['and then reload the report.', 'fluff', 'Obvious follow-up']] },
-    { name: 'Card expired', secs: 9, model: 'Your payment didn’t go through because your card expired. Update your card before Friday.', ph: [
-      ['Hi there, we hope you’re doing well!', 'fluff', 'Greeting'],
-      ['We are writing to let you know that', 'fluff', 'Throat-clearing'],
-      ['we were not able to process the payment for your subscription,', 'need', 'What happened', 'your payment didn’t go through,'],
-      ['because the card on file has expired.', 'need', 'Why', 'because your card expired.'],
-      ['To avoid any interruption to your service, we kindly ask that you', 'fluff', 'Wordy lead-in'],
-      ['update your payment method', 'next', '', 'update your card'],
-      ['before Friday.', 'need', 'The deadline'],
-      ['Thanks so much for being a valued customer!', 'fluff', 'Sign-off']] },
-    { name: 'Order delayed', secs: 6, model: 'Order #4821 is late because of weather. Tap Reschedule to pick a new slot.', ph: [
-      ['Heads up!', 'fluff', 'Filler'],
-      ['Your order #4821 has unfortunately been delayed', 'need', 'What happened', 'Order #4821 is late'],
-      ['due to unexpected weather conditions in your area.', 'need', 'Why', 'because of weather.'],
-      ['We are very sorry for the inconvenience this may cause.', 'fluff', 'Apology'],
-      ['If you would like to change your delivery slot, please open the app and', 'fluff', 'Wordy lead-in'],
+      ['Thank you for your understanding.', 'fluff']] },
+    { secs: 8, ph: [
+      ['Hi there, we hope you’re doing well!', 'fluff'],
+      ['We are writing to let you know that', 'fluff'],
+      ['your payment didn’t go through', 'need'],
+      ['because your card expired.', 'need'],
+      ['To avoid any interruption to your service, we kindly ask that you', 'fluff'],
+      ['update your card', 'next'],
+      ['before Friday.', 'need'],
+      ['Thanks so much for being a valued customer!', 'fluff']] },
+    { secs: 6, ph: [
+      ['Heads up!', 'fluff'],
+      ['Your order #4821 is late', 'need'],
+      ['because of the weather.', 'need'],
+      ['We are very sorry for the inconvenience this may cause.', 'fluff'],
+      ['If you would like to change your delivery slot, please open the app and', 'fluff'],
       ['tap Reschedule.', 'next']] }
   ];
-  // split each phrase into its words and its closing punctuation, and note which sentence it belongs to
+  // split each phrase into its words and closing punctuation, and note which sentence it belongs to
   SCN.forEach(function (s) {
     var sid = 0;
     s.ph = s.ph.map(function (p) {
-      var m = p[0].match(/^([\s\S]*?)([,;:.!?])?$/), c = { text: p[0], body: m[1], e: m[2] || '', k: p[1], tag: p[2] || '', alt: p[3] ? p[3].replace(/[,;:.!?]$/, '') : null, sid: sid };
+      var m = p[0].match(/^([\s\S]*?)([,;:.!?])?$/), c = { text: p[0], body: m[1], e: m[2] || '', k: p[1], sid: sid };
       if (/[.!?]/.test(c.e)) sid++; return c;
     });
     s.last = 0; s.ph.forEach(function (c, i) { if (c.k === 'next') s.last = i; });
   });
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var G = { sc: 0, cut: [], phase: 'edit', best: [], mode: SR ? 'mic' : 'tap', state: 'idle', toks: [], els: [], lastKey: 0, pos: 0, started: 0, raf: 0, rec: null, idle: 0, restarts: [], secs: 8, text: '' };
-  var mtText = $('#mtText'), mtBar = $('#mtBar'), mtRes = $('#mtResult'), mtState = $('#mtState'), mtActs = $('#mtActs'), mtPrev = $('#mtPrev'), mtRounds = $('#mtRounds'), mtHelp = $('#mtHelp');
+  var G = { sc: 0, cut: [], phase: 'edit', solved: [], timer: 0 };
+  var mtText = $('#mtText'), mtBar = $('#mtBar'), mtRes = $('#mtResult'), mtState = $('#mtState'), mtActs = $('#mtActs');
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function words(t) { return t.split(/\s+/).filter(Boolean).length; }
-  function norm(w) { return w.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9']/g, ''); }
-  function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) { d[i] = [i]; } for (j = 1; j <= n; j++) d[0][j] = j; for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
-  function same(a, b) { if (a === b) return true; if (a.length < 4 || b.length < 4) return false; if (a.length >= 5 && b.length >= 5 && lev(a, b) <= 1) return true; return a.indexOf(b) === 0 || b.indexOf(a) === 0; }
-  // Match what was heard to what should come next. A heard word may skip up to 3 target words, so a stumble does not stall the reader.
-  function align(start, heard) { var pos = start; heard.forEach(function (h) { for (var k = 0; k < 4 && pos + k < G.toks.length; k++) { if (same(h, G.toks[pos + k].n)) { pos = pos + k + 1; return; } } }); return pos; }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   // the phrases you kept, joined back into clean sentences (through phrase number "upTo" when given)
   function build(s, cut, upTo) {
     var out = '', prev = null;
     s.ph.forEach(function (c, i) {
-      if (cut[i] === 2 || (upTo !== undefined && i > upTo)) return;
-      var t = cut[i] === 1 ? c.alt : c.body;
-      if (!prev) out = cap(t);
-      else if (c.sid !== prev.sid) out += (/[!?]/.test(prev.e) ? prev.e : '.') + ' ' + cap(t);
-      else out += (prev.e === ',' || prev.e === ';' || prev.e === ':' ? prev.e : '') + ' ' + t;
+      if (cut[i] || (upTo !== undefined && i > upTo)) return;
+      if (!prev) out = cap(c.body);
+      else if (c.sid !== prev.sid) out += (/[!?]/.test(prev.e) ? prev.e : '.') + ' ' + cap(c.body);
+      else out += (prev.e === ',' || prev.e === ';' || prev.e === ':' ? prev.e : '') + ' ' + c.body;
       prev = c;
     });
     return prev ? out + (/[.!?]/.test(prev.e) ? prev.e : '.') : '';
   }
   function calc() {
-    var s = SCN[G.sc], toNext = 0, total = 0, nextKept = true;
-    s.ph.forEach(function (c, i) {
-      var st = G.cut[i]; if (c.k === 'next' && st === 2) nextKept = false; if (st === 2) return;
-      var n = words(st === 1 ? c.alt : c.body); total += n; if (i <= s.last) toNext += n;
-    });
-    var t = toNext / WPS; return { words: toNext, total: total, t: t, left: nextKept ? Math.max(0, 100 * (1 - t / s.secs)) : 0, nextKept: nextKept };
+    var s = SCN[G.sc], nextKept = true, miss = null;
+    s.ph.forEach(function (c, i) { if (G.cut[i]) { if (c.k === 'next') nextKept = false; if (c.k === 'need' && !miss) miss = c; } });
+    var w = nextKept ? words(build(s, G.cut, s.last)) : 0, t = w / WPS;
+    return { nextKept: nextKept, miss: miss, words: w, t: t, left: nextKept ? Math.max(0, 100 * (1 - t / s.secs)) : 0 };
   }
   function setPat(p) {
     mtBar.style.width = p + '%'; $('#mtPat').textContent = Math.round(p); mtBar.parentNode.parentNode.classList.toggle('low', p < 30);
     var q = p / 100; $('#rdHead').setAttribute('transform', 'rotate(' + ((1 - q) * 26).toFixed(1) + ' 24 28) translate(0 ' + ((1 - q) * 2.5).toFixed(1) + ')'); $('#rdSweat').setAttribute('opacity', q < 0.4 ? 1 : 0);
   }
-  var ST = '★', STO = '☆';
-  function stars(n) { return ST.repeat(n) + STO.repeat(3 - n); }
-  function drawRounds() {
-    var tot = 0; G.best.forEach(function (b) { tot += b || 0; });
-    mtRounds.innerHTML = SCN.map(function (s, i) { return '<button type="button" class="mt-round" data-i="' + i + '" aria-pressed="' + (i === G.sc) + '"><span class="n">' + (i + 1) + '</span><span class="nm">' + esc(s.name) + '</span><span class="st" aria-hidden="true">' + stars(G.best[i] || 0) + '</span><span class="sr">, ' + (G.best[i] || 0) + ' of 3 stars</span></button>'; }).join('');
-    $('#mtRoundLbl').innerHTML = '<span class="gold" aria-hidden="true">' + ST + '</span> ' + tot + ' / ' + SCN.length * 3 + '<span class="sr"> stars</span>';
-  }
   var ACT = {
-    check: ['Check my cut', 'primary', '<path d="M3.2 8.4 6.4 11.6 12.8 4.4"/>'],
-    reset: ['Start over', 'ghost', '<path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.5"/><path d="M13.4 2.8v3.2H10.2"/>'],
-    say: ['Say it out loud', 'primary', '<rect x="6.2" y="2.2" width="3.6" height="6.4" rx="1.8"/><path d="M4.2 7.4a3.8 3.8 0 0 0 7.6 0M8 11.2v2.2"/>'],
-    next: ['Next message', '', '<path d="M3 8h9M8.5 4.2 12.3 8l-3.8 3.8"/>'],
-    improve: ['Improve my cut', '', '<path d="M9.4 3.1 12.9 6.6"/><path d="M2.8 13.2 3.5 10.6 11.2 2.9a1.2 1.2 0 0 1 1.7 0l.2.2a1.2 1.2 0 0 1 0 1.7L5.4 12.5z"/>'],
-    keep: ['Keep cutting', 'primary', '<path d="M9.4 3.1 12.9 6.6"/><path d="M2.8 13.2 3.5 10.6 11.2 2.9a1.2 1.2 0 0 1 1.7 0l.2.2a1.2 1.2 0 0 1 0 1.7L5.4 12.5z"/>'],
-    reached: ['I reached the next step', 'primary', '<path d="M3.2 8.4 6.4 11.6 12.8 4.4"/>'],
-    stop: ['Stop', 'ghost', '<path d="M4 4l8 8M12 4l-8 8"/>'],
-    again: ['Say it again', '', '<path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.5"/><path d="M13.4 2.8v3.2H10.2"/>'],
-    back: ['Back to my cut', 'ghost', '<path d="M13 8H4M7.5 4.2 3.7 8l3.8 3.8"/>']
+    send: ['Send it', 'primary', '<path d="M2.6 8 13.4 3 10 13 7.6 8.8z"/>'],
+    next: ['Next message', 'primary', '<path d="M3 8h9M8.5 4.2 12.3 8l-3.8 3.8"/>'],
+    retry: ['Try again', 'primary', '<path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.5"/><path d="M13.4 2.8v3.2H10.2"/>'],
+    again: ['Play again', '', '<path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.5"/><path d="M13.4 2.8v3.2H10.2"/>']
   };
   function acts(list) {
     mtActs.innerHTML = list.map(function (a) { var d = ACT[a]; return '<button type="button" class="btn' + (d[1] ? ' ' + d[1] : '') + '" data-act="' + a + '"><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d[2] + '</svg>' + d[0] + '</button>'; }).join('');
   }
-  // the message as tappable phrases. verdict (after "Check my cut") marks what you got right and what you missed
-  function renderText(verdict) {
+  function drawProgress() {
+    $('#mtRoundLbl').innerHTML = '<span class="mt-dots" aria-hidden="true">' + SCN.map(function (s, i) { return '<i class="' + (G.solved[i] ? 'done' : i === G.sc ? 'cur' : '') + '"></i>'; }).join('') + '</span><span>' + (G.sc + 1) + ' of ' + SCN.length + '</span>';
+  }
+  // the message as tappable phrases
+  function renderText() {
     var s = SCN[G.sc];
-    mtText.removeAttribute('aria-label'); mtText.setAttribute('role', 'group'); mtText.setAttribute('aria-label', 'The message. Tap a phrase to cut it.');
-    mtText.innerHTML = s.ph.map(function (c, i) { return phraseHTML(c, i, verdict) + ' '; }).join('');
-  }
-  function phraseState(c, i, verdict) {
-    var st = G.cut[i], cls = ['ph'], sr = '';
-    if (c.k === 'next') cls.push('next');
-    if (c.alt && st !== 1) cls.push('swap');
-    if (st === 1) { cls.push('alt'); sr = ' (shortened)'; } else if (st === 2) { cls.push('cut'); sr = ' (cut)'; }
-    if (verdict) { if (c.k === 'need' && st === 2) { cls.push('miss'); sr += ' (the reader needed this)'; } if (c.k === 'fluff' && st !== 2) { cls.push('extra'); sr += ' (could go)'; } }
-    return { cls: cls.join(' '), sr: sr, label: (st === 1 ? c.alt + c.e : c.text) };
-  }
-  function phraseHTML(c, i, verdict) {
-    var p = phraseState(c, i, verdict), nx = c.k === 'next' ? '<span class="sr"> (the next step)</span>' : '';
-    return '<span role="button" class="' + p.cls + '" data-i="' + i + '" aria-pressed="' + (G.cut[i] === 2) + '" tabindex="' + (G.phase === 'edit' ? '0' : '-1') + '"><span class="t">' + esc(p.label) + '</span>' + nx + '<span class="sr">' + p.sr + '</span></span>';
+    mtText.setAttribute('role', 'group'); mtText.setAttribute('aria-label', 'The message. Tap a phrase to cut it.');
+    mtText.innerHTML = s.ph.map(function (c, i) {
+      var cls = 'ph' + (c.k === 'next' ? ' next' : '') + (G.cut[i] ? ' cut' : '');
+      return '<span role="button" class="' + cls + '" data-i="' + i + '" aria-pressed="' + !!G.cut[i] + '" tabindex="0">' + esc(c.text) + (c.k === 'next' ? '<span class="sr"> (the next step)</span>' : '') + '<span class="sr">' + (G.cut[i] ? ' (cut)' : '') + '</span></span> ';
+    }).join('');
   }
   function updateLive() {
     var s = SCN[G.sc], m = calc(); setPat(m.left);
-    mtState.textContent = !m.nextKept ? 'The next step is cut' : '≈ ' + m.t.toFixed(1) + ' s to the next step · reader gives up at ' + s.secs + ' s';
-    mtPrev.textContent = build(s, G.cut) || 'Nothing left. Put something back.';
+    mtState.textContent = !m.nextKept ? 'The next step is cut' : 'Reads in ' + m.t.toFixed(1) + ' s · they leave at ' + s.secs + ' s';
   }
   function setPhase(p) { G.phase = p; $('#midtask').setAttribute('data-phase', p); }
   function mtLoad(sc) {
-    clearTimeout(G.idle); cancelAnimationFrame(G.raf); stopRec(); G.state = 'idle';
-    if (sc !== undefined) G.sc = sc;
-    var s = SCN[G.sc]; G.secs = s.secs; G.cut = s.ph.map(function () { return 0; });
-    setPhase('edit'); mtRes.hidden = true; $('#mtPreviewWrap').hidden = false; $('#midtask').classList.remove('playing');
-    mtHelp.textContent = 'This message loses the reader before the next step. Tap the phrases that do not help them get there. Phrases marked ✎ have a shorter way to say it: tap again to swap, once more to cut. The underlined words are the next step.';
-    renderText(); updateLive(); acts(['check', 'reset']); drawRounds();
+    clearInterval(G.timer); G.sc = sc; G.cut = SCN[sc].ph.map(function () { return false; });
+    setPhase('edit'); mtRes.hidden = true; mtRes.className = 'alert mt-result';
+    $('#mtHelp').textContent = 'Tap anything that doesn’t help. The underlined words are where they need to get to.';
+    drawProgress(); renderText(); updateLive(); acts(['send']);
   }
-  function stopRec() { if (G.rec) { var r = G.rec; G.rec = null; try { r.abort(); } catch (_) {} } }
-  mtText.addEventListener('click', function (e) {
-    var b = e.target.closest('.ph'); if (!b || G.phase !== 'edit') return;
-    var i = +b.dataset.i, c = SCN[G.sc].ph[i], st = G.cut[i];
-    G.cut[i] = c.alt ? (st + 1) % 3 : (st === 2 ? 0 : 2);
-    var p = phraseState(c, i, false); b.className = p.cls; b.setAttribute('aria-pressed', G.cut[i] === 2); b.querySelector('.t').textContent = p.label; b.lastElementChild.textContent = p.sr;
-    updateLive();
-  });
-  mtText.addEventListener('keydown', function (e) { var b = e.target.closest && e.target.closest('.ph'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); b.click(); } });
-  function check() {
-    var s = SCN[G.sc], m = calc(), missing = [], extra = [];
-    s.ph.forEach(function (c, i) { if (c.k === 'need' && G.cut[i] === 2) missing.push(c); if (c.k === 'fluff' && G.cut[i] !== 2) extra.push(c); });
-    var ok = m.nextKept && m.t <= s.secs, n = ok ? 1 + (!missing.length ? 1 : 0) + (!missing.length && !extra.length ? 1 : 0) : 0, html;
-    setPhase('checked'); renderText(true); mtPrev.textContent = build(s, G.cut) || '';
-    var quote = function (c) { var w = c.body.split(/\s+/); return '“' + esc(w.length > 7 ? w.slice(0, 7).join(' ') + '…' : c.body) + '”'; };
-    if (!m.nextKept) {
-      html = '<strong>The reader has nowhere to go.</strong><p>You cut the next step. Keep the underlined words, then cut around them.</p>'; acts(['keep']);
-    } else if (!ok) {
-      var over = Math.ceil(m.words - s.secs * WPS);
-      html = '<strong>The reader gave up.</strong><p>It takes about ' + m.t.toFixed(1) + ' s to reach the next step and they only give you ' + s.secs + ' s. Cut or shorten about ' + over + ' more word' + (over > 1 ? 's' : '') + '.</p>'; acts(['keep']);
-    } else {
-      G.best[G.sc] = Math.max(G.best[G.sc] || 0, n);
-      html = '<strong><span class="gold" aria-hidden="true">' + stars(n) + '</span> The reader got there in ' + m.t.toFixed(1) + ' s.<span class="sr"> ' + n + ' of 3 stars.</span></strong>';
-      if (missing.length) html += '<p>You cut something they needed: ' + missing.slice(0, 2).map(function (c) { return quote(c) + ' (' + esc(c.tag.toLowerCase()) + ')'; }).join(', ') + '. Keep the point, say it shorter.</p>';
-      if (extra.length) html += '<p>Still hanging on: ' + extra.slice(0, 2).map(function (c) { return quote(c) + ' (' + esc(c.tag.toLowerCase()) + ')'; }).join(', ') + '.</p>';
-      if (n === 3) html += '<p>Nothing left to cut. That is the edit.</p>';
-      html += '<p class="mt-model"><b>How I’d cut it</b> “' + esc(s.model) + '”</p>';
-      acts(n < 3 ? ['say', 'improve', 'next'] : ['say', 'next']); drawRounds();
+  // Send: play a read-through. The reader gets through the words at a steady pace until they reach the next step or run out of patience.
+  function send() {
+    var s = SCN[G.sc], m = calc(), full = build(s, G.cut).split(' ').filter(Boolean);
+    var enough = m.nextKept && m.t <= s.secs;
+    var stop = !m.nextKept ? full.length : enough ? m.words : Math.min(full.length, Math.floor(s.secs * WPS));
+    var verdict;
+    if (!m.nextKept) verdict = { ok: false, h: 'They had nowhere to go.', p: 'You cut the step they came to take.' };
+    else if (!enough) verdict = { ok: false, h: 'They left.', p: 'They gave up after ' + s.secs + ' s, before the next step. Cut about ' + Math.max(1, Math.ceil(m.words - s.secs * WPS)) + ' more words.' };
+    else if (m.miss) verdict = { ok: false, h: 'They got there, but lost.', p: 'You cut something they needed: “' + m.miss.text + '”' };
+    else verdict = { ok: true, h: 'They got there.', p: 'The next step took ' + m.t.toFixed(1) + ' s of their ' + s.secs + '.' };
+    setPhase('read'); mtRes.hidden = true; mtActs.innerHTML = '';
+    mtText.setAttribute('aria-label', 'Your message, being read.');
+    mtText.innerHTML = '<span class="rd">' + full.map(function (w, i) { return '<span class="w" data-i="' + i + '">' + esc(w) + '</span>'; }).join(' ') + '</span>';
+    var ws = $$('.w', mtText), i = 0;
+    function finish() {
+      clearInterval(G.timer); setPhase('done');
+      ws.forEach(function (w, k) { w.className = 'w' + (k < stop ? ' read' : ' unread'); });
+      if (enough || !m.nextKept) setPat(m.nextKept ? m.left : 0); else setPat(0);
+      mtState.textContent = verdict.ok ? 'Got there in ' + m.t.toFixed(1) + ' s' : enough ? 'Lost on the way' : 'Gone';
+      if (verdict.ok) G.solved[G.sc] = true; drawProgress();
+      mtRes.className = 'alert mt-result' + (verdict.ok ? ' ok' : ''); mtRes.hidden = false;
+      var last = verdict.ok && G.sc === SCN.length - 1;
+      mtRes.innerHTML = '<p><b>' + verdict.h + '</b> ' + esc(verdict.p) + '</p>' + (last ? '<p>That is all five. Cut it before they leave.</p>' : '');
+      acts(verdict.ok ? [last ? 'again' : 'next'] : ['retry']);
+      var b = $('button', mtActs); if (b) b.focus({ preventScroll: true });
     }
-    mtRes.className = 'alert mt-result' + (ok ? ' ok' : ''); mtRes.innerHTML = html; mtRes.hidden = false; mtHelp.textContent = ok ? 'Now say your version out loud. The reader’s patience is real this time.' : 'Not yet.';
+    if (REDUCED) { finish(); return; }
+    setPat(100); mtState.textContent = 'Reading…';
+    G.timer = setInterval(function () {
+      if (i < stop) { ws[i].className = 'w read now'; if (i) ws[i - 1].className = 'w read'; i++; setPat(Math.max(0, 100 * (1 - (i / WPS) / s.secs))); }
+      else finish();
+    }, 1000 / WPS / SPEED);
   }
-  // ---- say it out loud: the same timer, on your own cut ----
-  function readTokens() {
-    var s = SCN[G.sc], full = build(s, G.cut), upTo = build(s, G.cut, s.last);
-    G.text = full; G.toks = []; full.split(/\s+/).filter(Boolean).forEach(function (w) { var n = norm(w); if (n) G.toks.push({ w: w, n: n }); });
-    var k = 0; upTo.split(/\s+/).filter(Boolean).forEach(function (w) { if (norm(w)) k++; }); G.lastKey = Math.max(0, k - 1);
-    mtText.setAttribute('role', 'group'); mtText.setAttribute('aria-label', 'Your version, to say out loud.');
-    mtText.innerHTML = G.toks.map(function (t, i) { return '<span class="w" data-i="' + i + '">' + esc(t.w) + '</span>'; }).join(' '); G.els = Array.prototype.slice.call(mtText.querySelectorAll('.w'));
+  function toggle(el) {
+    var i = +el.dataset.i; if (G.phase !== 'edit' || isNaN(i)) return;
+    G.cut[i] = !G.cut[i]; el.classList.toggle('cut', G.cut[i]); el.setAttribute('aria-pressed', G.cut[i]);
+    var st = el.lastChild; st.textContent = G.cut[i] ? ' (cut)' : ''; updateLive();
   }
-  function paint() { G.els.forEach(function (el, i) { el.classList.toggle('said', i < G.pos); el.classList.toggle('now', G.state === 'run' && i === G.pos); }); }
-  function begin() {
-    G.started = performance.now(); clearTimeout(G.idle);
-    (function tick() { if (G.state !== 'run') return; var el = (performance.now() - G.started) / 1000, p = Math.max(0, 100 * (1 - el / G.secs)); setPat(p); mtState.textContent = 'Reading · ' + Math.max(0, G.secs - el).toFixed(1) + ' s left'; if (p <= 0) return finish(false); G.raf = requestAnimationFrame(tick); })();
-  }
-  function sayStart() {
-    setPhase('read'); readTokens(); mtRes.hidden = true; $('#mtPreviewWrap').hidden = true; G.state = 'run'; G.pos = 0; G.started = 0; G.restarts = []; $('#midtask').classList.add('playing'); paint(); setPat(100);
-    mtHelp.textContent = 'Say it out loud, like you are telling a person standing next to you.';
-    if (G.mode === 'tap') { acts(['reached', 'stop']); begin(); return; }
-    acts(['stop']); mtState.textContent = 'Listening… start reading'; listen();
-    G.idle = setTimeout(function () { if (G.state === 'run' && !G.started) micFail('no-speech'); }, 20000);
-  }
-  function listen() {
-    var rec = new SR(), base = G.pos; G.rec = rec; rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
-    rec.onresult = function (e) {
-      if (G.state !== 'run' || G.rec !== rec) return; var t = ''; for (var i = 0; i < e.results.length; i++) t += ' ' + e.results[i][0].transcript;
-      var heard = t.trim().split(/\s+/).map(norm).filter(Boolean); if (!heard.length) return;
-      if (!G.started) begin(); var np = align(base, heard); if (np > G.pos) { G.pos = np; paint(); } if (G.pos > G.lastKey) finish(true);
-    };
-    rec.onerror = function (e) { if (G.state === 'run' && G.rec === rec && /not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(e.error)) micFail(e.error); };
-    rec.onend = function () { if (G.state !== 'run' || G.rec !== rec) return; var now = Date.now(); G.restarts = G.restarts.filter(function (x) { return now - x < 3000; }); G.restarts.push(now); if (G.restarts.length > 4) return micFail('network'); try { listen(); } catch (_) { micFail('audio-capture'); } };
-    try { rec.start(); } catch (_) { micFail('audio-capture'); }
-  }
-  function micFail() {
-    G.mode = 'tap'; $('#mtNote').hidden = true; sayStart(); mtRes.className = 'alert mt-result'; mtRes.innerHTML = '<strong>I couldn’t hear you.</strong><p>Read your version, then tap the button when you reach the next step.</p>'; mtRes.hidden = false;
-  }
-  function finish(ok) {
-    if (G.state !== 'run') return; G.state = 'done'; cancelAnimationFrame(G.raf); clearTimeout(G.idle); stopRec(); $('#midtask').classList.remove('playing');
-    var el = G.started ? (performance.now() - G.started) / 1000 : 0, left = Math.max(0, 100 * (1 - el / G.secs)), total = G.lastKey + 1;
-    if (G.mode === 'tap' && ok) G.pos = total;
-    G.els.forEach(function (e, i) { e.classList.remove('now'); e.classList.toggle('said', i < G.pos); });
-    setPat(ok ? left : 0); mtState.textContent = ok ? 'Reached the next step' : 'Reader gave up'; setPhase('done');
-    var head = ok ? 'You got there in ' + el.toFixed(1) + ' s.' : 'The reader gave up.', body = ok ? 'The reader still had ' + Math.round(left) + '% of their patience. That is what a clear message buys you.' : (G.mode === 'tap' ? 'Out of patience before the next step. Cut a little more, or read faster.' : (total - Math.min(G.pos, total)) + ' words short of the next step. Say it a little faster, or cut a little more.');
-    mtRes.className = 'alert mt-result' + (ok ? ' ok' : ''); mtRes.innerHTML = '<strong>' + head + '</strong><p>' + body + '</p>'; mtRes.hidden = false; mtHelp.textContent = ok ? 'Nicely done.' : 'So close.';
-    acts(ok ? ['next', 'again', 'back'] : ['again', 'back']);
-  }
-  function backToCut() {
-    clearTimeout(G.idle); cancelAnimationFrame(G.raf); stopRec(); G.state = 'idle'; $('#midtask').classList.remove('playing');
-    setPhase('edit'); renderText(); $('#mtPreviewWrap').hidden = false; mtRes.hidden = true; updateLive(); acts(['check', 'reset']);
-    mtHelp.textContent = 'Keep editing. Tap a phrase to cut it, tap again to bring it back.';
-  }
+  mtText.addEventListener('click', function (e) { var el = e.target.closest('.ph'); if (el) toggle(el); });
+  mtText.addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var el = e.target.closest('.ph'); if (!el) return; e.preventDefault(); toggle(el); });
   mtActs.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return; var a = b.dataset.act;
-    if (a === 'check') check();
-    else if (a === 'reset') { G.cut = SCN[G.sc].ph.map(function () { return 0; }); renderText(); updateLive(); }
-    else if (a === 'keep' || a === 'improve' || a === 'back') backToCut();
-    else if (a === 'say' || a === 'again') sayStart();
-    else if (a === 'next') mtLoad((G.sc + 1) % SCN.length);
-    else if (a === 'reached') { if (G.state === 'run' && G.started) finish(true); }
-    else if (a === 'stop') { backToCut(); }
+    if (a === 'send') send();
+    else if (a === 'retry') { setPhase('edit'); mtRes.hidden = true; renderText(); updateLive(); acts(['send']); }
+    else if (a === 'next') mtLoad(G.sc + 1);
+    else if (a === 'again') { G.solved = []; mtLoad(0); }
   });
-  mtRounds.addEventListener('click', function (e) { var b = e.target.closest('.mt-round'); if (!b) return; mtLoad(+b.dataset.i); });
-  if (!SR) $('#mtNote').hidden = true;
-  G.best = SCN.map(function () { return 0; });
   mtLoad(0);
 
   /* ---------- contact ---------- */

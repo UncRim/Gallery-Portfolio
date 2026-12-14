@@ -96,15 +96,13 @@ Click any cloud in the Docs Quarter (or use Clear / Rain / Snow under the scene)
 ## Spacing
 `--space-1` to `--space-13` (2px to 160px) at the top of the spacing block in `src/style.css`. Use these instead of raw pixel values. Type, colour and buttons are the site's own.
 
-## The lab games
-The two games share one tab row (`.lab-tabs`), so only one shows at a time; leaving "Out loud" mid-round resets it.
-- **Out loud** (`#midtask`): read a message aloud (Web Speech API) before the reader's patience runs out, first the original, then the rewrite. Edit the four messages in `SCN` in `src/page.js`: `before` and `after`, with `[[the next step]]` marked. Without speech recognition (or if the mic is blocked) it falls back to tapping when you reach the next step.
-- **Out loud** (`#midtask`): cut the message, then say it. Each message in `SCN` (top of the game block in `src/page.js`) is a list of phrases tagged `fluff`, `need` or `next`; a phrase can carry a shorter wording to swap in. `WPS` sets the reading speed and each message sets how many seconds the reader waits. Add a message by adding one object. Saying it out loud uses the browser's speech recognition and falls back to a tap button.
+## The lab game
+- **Out loud** (`#midtask`): the reader leaves in a few seconds, so you tap out what they don't need and send it. Each message in `SCN` (top of the game block in `src/page.js`) is a list of phrases tagged `fluff`, `need` or `next`, plus the seconds the reader will wait. `WPS` sets reading speed and `SPEED` how fast the read-through plays. Add a message by adding one object.
 
 ## Results animations (case study pages)
 
-The Results cards on the Katz School and T-Shaped case studies carry looping line-art SVGs.
-They live in `src/anim/<katz|tshaped>/` (themed, so they follow light/dark through CSS variables) and are inlined by `scripts/gen-pages.mjs`
+The Results cards on the Katz School, T-Shaped and Chapman case studies carry looping line-art SVGs.
+They live in `src/anim/<katz|tshaped|chapman>/` (themed, so they follow light/dark through CSS variables) and are inlined by `scripts/gen-pages.mjs`
 (see the `ANIM` map at the top). To add them to another case, drop four SVGs in `src/anim/<group>/` and add the slug to `ANIM`.
 They pause when off-screen (`src/case.ts`) and show a still, finished frame under `prefers-reduced-motion`.
 
