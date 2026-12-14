@@ -1,7 +1,7 @@
 // Behaviour shared by every case study page: fonts, theme cord, flipping logo, progress bar,
 // on-this-page highlighting, reading time and a simple image viewer.
 import '@fontsource-variable/space-grotesk/index.css';
-import '@fontsource-variable/bricolage-grotesque/index.css';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './rope.ts';

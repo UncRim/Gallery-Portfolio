@@ -9,7 +9,7 @@ const preloadFonts = (): Plugin => ({
     order: 'post',
     handler(html, ctx) {
       if (!ctx.bundle) return html;
-      const want = [/space-grotesk-latin-wght-normal/, /bricolage-grotesque-latin-wght-normal/];
+      const want = [/space-grotesk-latin-wght-normal/, /bricolage-grotesque-latin-opsz-normal/];
       const tags = Object.keys(ctx.bundle)
         .filter((f) => f.endsWith('.woff2') && want.some((r) => r.test(f)))
         .map((f) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: './' + f }, injectTo: 'head' as const }));

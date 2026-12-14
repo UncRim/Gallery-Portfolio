@@ -56,21 +56,18 @@
       <a href="#practice">Practice</a><a href="#library">Library</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <span class="grow"></span>
-    <span class="avail"><i></i><span class="t">Open to freelance</span></span>
+    <span class="avail"><i></i><span class="t">Let’s collaborate</span></span>
     <button class="btn" id="openPal" type="button" aria-haspopup="dialog" aria-label="Search ⌘K"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.8 12.8 17 17"/></svg><span class="lbl">Search</span> <kbd>⌘K</kbd></button>
     <button class="rope" id="theme" type="button" aria-label="Switch between light and dark. Pull the cord, or press Enter." title="Pull to switch light and dark"><span id="ropeSvg"></span></button>
   </div>
 </header>
 
 <section class="shell hero" id="content" aria-labelledby="intro-heading">
-  <div class="crumbs">docs <span aria-hidden="true">/</span> <b>introduction</b></div>
+  <div class="crumbs"><svg class="ic ic-folder" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 4.4a1 1 0 0 1 1-1h3l1.5 1.7h6a1 1 0 0 1 1 1v5.9a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z"/></svg>docs <span aria-hidden="true">/</span> <svg class="ic ic-file" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 1.8h5.4l3 3v8.6a1 1 0 0 1-1 1H3.8a1 1 0 0 1-1-1v-10.6a1 1 0 0 1 1-1z"/><path d="M9 1.9v3.2h3.1M5.2 8.2h5.6M5.2 10.8h3.6"/></svg><b>introduction</b></div>
   <h1 id="intro-heading">Content that gets people to <em>the next step.</em></h1>
   <p class="lede">I'm <strong>Denelsen</strong> and started in IT infrastructure, where a vague instruction cost real time. Now I'm a content designer, shaping what products look like and what they say, so users get to the next step clearly!</p>
   <div class="actions">
     <a class="btn primary" href="#library"><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 3.4c1.8-.9 3.4-.5 5.8.9 2.4-1.4 4-1.8 5.8-.9v9c-1.8-.9-3.4-.5-5.8.9-2.4-1.4-4-1.8-5.8-.9z"/><path d="M8 4.4v8.8"/></svg>Read the case studies</a>
-    <a class="btn" href="#now"><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 3.1 12.9 6.6"/><path d="M2.8 13.2 3.5 10.6 11.2 2.9a1.2 1.2 0 0 1 1.7 0l.2.2a1.2 1.2 0 0 1 0 1.7L5.4 12.5z"/></svg>What I'm writing now</a>
-    <a class="btn" href="#lab"><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 2.4h3.6M7 2.4v4.1L3.8 12.1A1.6 1.6 0 0 0 5.2 14.4h5.6a1.6 1.6 0 0 0 1.4-2.3L9 6.5V2.4"/><path d="M5.2 10.1h5.6"/></svg>Try the writing lab</a>
-    <a class="btn" href="#contact"><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 4.2h10.4v7.2H8.4L5.4 13.6V11.4H2.8z"/></svg>Open an issue</a>
   </div>
   <figure class="scene-wrap" style="margin-inline:0">
     <div class="scene" id="quarter"></div>
@@ -163,7 +160,7 @@
     <section class="doc" id="library">
       <p class="eyebrow">02 / Library</p>
       <h2>Case study library</h2>
-      <p class="intro">What I'm writing now at IBM, then six projects: five where I owned the words, the structure and the outcome, and one independent research study. Each is filed like a document: the problem, what I did, what changed.</p>
+      <p class="intro">What I'm writing now at IBM, then six projects: one independent research study, and five where I owned the words, the structure and the outcome. Each is filed like a document: the problem, what I did, what changed.</p>
       <article class="card feature" id="now">
         <div>
           <span class="where">NOW · IBM · MCSP</span>
@@ -182,41 +179,22 @@
 
     <section class="doc" id="lab">
       <p class="eyebrow">03 / Writing lab</p>
-      <h2>Two habits, made playable</h2>
-      <p class="intro">Read a message out loud and see if a reader would get to the next step in time. Then paste your own copy and see what the voice you picked would flag.</p>
+      <h2>Cut it, then say it out loud</h2>
+      <p class="intro">Every message hides one next step, and the reader gives up in a few seconds. Cut what does not help them get there, keep what they need, then say what is left out loud.</p>
       <div class="lab">
-        <div class="lab-tabs" role="tablist" aria-label="Writing lab games">
-          <button type="button" role="tab" id="tabOut" aria-controls="midtask" aria-selected="true">Out loud</button>
-          <button type="button" role="tab" id="tabLint" aria-controls="linter" aria-selected="false" tabindex="-1">Style linter</button>
-        </div>
-        <div class="card" id="midtask" role="tabpanel" aria-labelledby="tabOut">
-          <div class="head"><h3>Out loud</h3><span id="mtRoundLbl">Original</span></div>
-          <p class="game-help">Read this aloud before the reader runs out of patience.</p>
+        <div class="card" id="midtask" data-phase="edit">
+          <div class="head"><h3>Out loud</h3><span id="mtRoundLbl"></span></div>
+          <div class="mt-rounds" id="mtRounds" role="group" aria-label="Choose a message"></div>
+          <p class="game-help" id="mtHelp"></p>
           <div class="mt-reader">
             <svg class="reader" viewBox="0 0 48 64" width="44" height="58" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 62V42q0-10 9-10t9 10v20"/><path d="M17 38q-5 8-3 16M31 38q5 8 3 16"/><g id="rdHead"><ellipse cx="24" cy="18" rx="7.5" ry="9" fill="var(--surface)"/></g><path id="rdSweat" d="M38 12q3 4 0 6q-3-2 0-6z" fill="var(--accent)" stroke="none" opacity="0"/></svg>
-            <div class="mt-meter"><div class="mt-lbl"><span id="mtState">Ready</span><b><span id="mtPat">100</span>%</b></div><span class="meter"><i id="mtBar"></i></span></div>
+            <div class="mt-meter"><div class="mt-lbl"><span id="mtState">Ready</span><b><span id="mtPat">100</span>% patience left</b></div><span class="meter"><i id="mtBar"></i></span></div>
           </div>
-          <div class="mt-text" id="mtText" aria-label="The message to read aloud"></div>
+          <div class="mt-text" id="mtText"></div>
+          <div class="mt-preview" id="mtPreviewWrap"><span class="mt-preview-lbl">Your version</span><p id="mtPrev"></p></div>
           <div class="alert mt-result" id="mtResult" role="status" aria-live="polite" hidden></div>
-          <div class="mt-actions"><button class="btn primary" id="mtGo" type="button"><svg class="mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.2" y="2.2" width="3.6" height="6.4" rx="1.8"/><path d="M4.2 7.4a3.8 3.8 0 0 0 7.6 0M8 11.2v2.2"/></svg>Start reading</button></div>
-          <p class="mt-note" id="mtNote">Uses your browser’s speech recognition. Nothing is stored here.</p>
-        </div>
-        <div class="card" id="linter" role="tabpanel" aria-labelledby="tabLint" hidden>
-          <div class="head"><h3>Style linter</h3><span class="score"><span id="lintScore" class="mono">Voice fit 0</span><span class="meter"><i id="meter"></i></span></span></div>
-          <p class="game-help">Paste your own copy, or edit the sample. Pick the voice you are writing for, then hover (or tap) a highlighted word to see what it is and how to fix it.</p>
-          <div class="controls">
-            <div class="f" role="group" aria-labelledby="lintVoiceLbl">
-              <span id="lintVoiceLbl">Check for this voice</span>
-              <div class="seg" id="lintVoice"><button type="button" data-lv="0" aria-pressed="true">Plain</button><button type="button" data-lv="1" aria-pressed="false">Technical</button><button type="button" data-lv="2" aria-pressed="false">Warm</button></div>
-            </div>
-          </div>
-          <label class="f" for="draft">Your copy</label>
-          <div class="editor" id="editor"><div class="bd" id="bd" aria-hidden="true"></div><textarea id="draft" spellcheck="false" aria-describedby="lintStatus" placeholder="Paste an error message, a release note or a paragraph here."></textarea><div class="tip" id="tip" role="tooltip" hidden></div></div>
-          <div class="controls" style="margin:16px 0 0"><button class="btn" id="fix" type="button">Apply quick fixes</button><button class="btn" id="reset" type="button">Reset sample</button><button class="btn ghost" id="clear" type="button">Clear</button></div>
-          <p class="lint-status" id="lintStatus" role="status" aria-live="polite"></p>
-          <p class="lint-note" id="lintNote" hidden></p>
-          <ul class="sr" id="issues"></ul>
-          <div class="legend" id="legend"></div>
+          <div class="mt-actions" id="mtActs"></div>
+          <p class="mt-note" id="mtNote">Saying it out loud uses your browser’s speech recognition. Nothing is stored here.</p>
         </div>
       </div>
     </section>
@@ -286,7 +264,7 @@
 </div>
 
 <footer><div class="shell">
-  <span class="f-note">Set in Bricolage Grotesque, Space Grotesk and IBM Plex Mono. Drawn with one pen.</span>
+  <span class="f-note">Set in Bricolage Grotesque and Space Grotesk. Drawn with one pen.</span>
   <span class="f-copy">© 2026 Denelsen Dandi · Austin, TX</span>
 </div></footer>
 

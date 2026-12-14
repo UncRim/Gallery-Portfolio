@@ -28,7 +28,7 @@ Needs Node 20.19+ (or 22+).
 ```
 index.html          page markup (hero, practice, library, lab, about, contact)
 src/style.css       all styles and light/dark design tokens
-src/page.js         content data (DOCS), library, Out loud game, linter, palette, scrollspy
+src/page.js         content data (DOCS), library, Out loud game, palette, scrollspy
 src/scene.ts        the Docs Quarter scene (buildings, people, birds, sky, clock)
 src/loader.ts       page loader: you holding a plank bridge between IT infrastructure and design (once per session)
 src/courier.ts      the marketplace courier in the "What I'm writing now" card, looping run that ends in a LISTED stamp
@@ -43,7 +43,7 @@ public/favicon.png, logo.png, logo-portrait.webp  favicon and the two faces of t
 - **MCSP card:** the `#now` article in `index.html`. The dashed "Add time-to-onboard result" chip is a placeholder: replace it with a real number once you have one.
 - **Contact email:** the form posts to FormSubmit and forwards to `data-to` on `<form id="issue">` in `index.html` (the same address is shown in the Email card and in the copy button in `src/page.js`). First submission after deploy sends an activation email to that inbox: click the link once and delivery starts.
 - **Career timeline:** the changelog block in `index.html`.
-- **Colours and fonts:** CSS variables at the top of `src/style.css`. Fonts are self-hosted through [fontsource](https://fontsource.org) (imported at the top of `src/main.ts`), so there is no third-party font request: Space Grotesk for body text, Bricolage Grotesque for headings and IBM Plex Mono for labels. To try another heading face, install its fontsource package, import it in `src/main.ts` and change `--display` at the top of `src/style.css`. The hand-inked squiggle under each h2 lives in `src/style.css` (`h2::after`).
+- **Colours and fonts:** CSS variables at the top of `src/style.css`. Fonts are self-hosted through [fontsource](https://fontsource.org) (imported at the top of `src/main.ts`), so there is no third-party font request: Space Grotesk for body text, Bricolage Grotesque for headings and IBM Plex Mono for labels. To try another heading face, install its fontsource package, import it in `src/main.ts` and change `--display` at the top of `src/style.css`. Heading flair lives in `src/style.css`: Bricolage Grotesque' `SOFT` and `WONK` axes on the h1 and brand mark, and the hand-inked squiggle under each h2 (`h2::after`).
 
 ## Useful URL flags
 
@@ -99,7 +99,7 @@ Click any cloud in the Docs Quarter (or use Clear / Rain / Snow under the scene)
 ## The lab games
 The two games share one tab row (`.lab-tabs`), so only one shows at a time; leaving "Out loud" mid-round resets it.
 - **Out loud** (`#midtask`): read a message aloud (Web Speech API) before the reader's patience runs out, first the original, then the rewrite. Edit the four messages in `SCN` in `src/page.js`: `before` and `after`, with `[[the next step]]` marked. Without speech recognition (or if the mic is blocked) it falls back to tapping when you reach the next step.
-- **Style linter** (`#linter`): checks pasted copy live against the voice you pick and shows each flag in a tooltip on hover or tap. Edit the word lists in `DICT` and the per-voice rules in `VOICE_RULES`.
+- **Out loud** (`#midtask`): cut the message, then say it. Each message in `SCN` (top of the game block in `src/page.js`) is a list of phrases tagged `fluff`, `need` or `next`; a phrase can carry a shorter wording to swap in. `WPS` sets the reading speed and each message sets how many seconds the reader waits. Add a message by adding one object. Saying it out loud uses the browser's speech recognition and falls back to a tap button.
 
 ## Results animations (case study pages)
 

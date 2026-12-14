@@ -212,13 +212,13 @@ ${c.report && SITE.analytics?.plausibleDomain ? `<script defer data-domain="${es
   <aside class="side" aria-label="Case studies">
     <p class="side-label">Library</p>
     <a href="../../#library">← All case studies</a>
-    <div class="sub">${CASES.map((o, k) => `${o.kind === 'Research' && CASES[k - 1]?.kind !== 'Research' ? '<p class="side-sub">Research</p>' : ''}<a href="../${o.slug}/"${o.slug === c.slug ? ' aria-current="true"' : ''}><span>${o.id.slice(4)}</span>${esc(o.title)}</a>`).join('')}</div>
+    <div class="sub">${CASES.map((o) => `<a href="../${o.slug}/"${o.slug === c.slug ? ' aria-current="true"' : ''}><span>${o.id.slice(4)}</span>${esc(o.title)}</a>`).join('')}</div>
   </aside>
 
   <main id="content">
     <article class="case">
       <a class="case-back" href="../../#library">← All case studies</a>
-      <div class="crumbs">docs <span aria-hidden="true">/</span> library <span aria-hidden="true">/</span> <b>${c.id.toLowerCase()}</b></div>
+      <div class="crumbs"><svg class="ic ic-folder" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 4.4a1 1 0 0 1 1-1h3l1.5 1.7h6a1 1 0 0 1 1 1v5.9a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z"/></svg>docs <span aria-hidden="true">/</span> <svg class="ic ic-folder" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 4.4a1 1 0 0 1 1-1h3l1.5 1.7h6a1 1 0 0 1 1 1v5.9a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z"/></svg>library <span aria-hidden="true">/</span> <svg class="ic ic-file" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 1.8h5.4l3 3v8.6a1 1 0 0 1-1 1H3.8a1 1 0 0 1-1-1v-10.6a1 1 0 0 1 1-1z"/><path d="M9 1.9v3.2h3.1M5.2 8.2h5.6M5.2 10.8h3.6"/></svg><b>${c.id.toLowerCase()}</b></div>
       <div class="case-head">
         <div class="case-head-text">
           <p class="eyebrow">${esc(c.kind)} · ${esc(c.year)}</p>
@@ -252,7 +252,7 @@ ${c.report && SITE.analytics?.plausibleDomain ? `<script defer data-domain="${es
 </div>
 
 <footer><div class="shell">
-  <span class="f-note">Set in Bricolage Grotesque, Space Grotesk and IBM Plex Mono. Drawn with one pen.</span>
+  <span class="f-note">Set in Bricolage Grotesque and Space Grotesk. Drawn with one pen.</span>
   <span class="f-copy">© 2026 Denelsen Dandi · Austin, TX</span>
 </div></footer>
 
